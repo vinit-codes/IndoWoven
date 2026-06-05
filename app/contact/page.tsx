@@ -4,19 +4,17 @@ export default function ContactPage() {
   return (
     <div className="container-custom py-8 md:py-12 px-4 md:px-6">
       <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-eco-green-800 mb-2">
-        Contact Us
+        Get Your Bulk Leather Wallet Quote
       </h1>
       <p className="text-sm md:text-base text-eco-green-700 mb-6 md:mb-8 max-w-3xl">
-        Have questions about our eco-friendly bags or want to discuss a custom
-        order? We&apos;d love to hear from you. Fill out the form below or use
-        our contact information.
+        Planning to import premium leather wallets? Our team is ready to provide volume pricing, customization options, and full logistics support. Fill out the form below and we&apos;ll respond within 24 hours with a detailed quotation.
       </p>
 
       <div className="grid md:grid-cols-3 gap-6 md:gap-12">
         <div className="md:col-span-2">
           <div className="bg-white rounded-xl shadow-sm p-5 md:p-8">
             <h2 className="text-lg md:text-xl font-semibold text-eco-green-800 mb-4 md:mb-6">
-              Send Us a Message
+              Request Your Quotation
             </h2>
             <ContactForm />
           </div>
@@ -53,11 +51,12 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-sm font-medium text-eco-green-700">
-                    Address
+                    Location
                   </h4>
                   <p className="text-sm text-gray-600">
-                    kolkata, India
+                    Kolkata, India
                   </p>
+                  <p className="text-xs text-gray-500 mt-1">Leading leather manufacturing hub</p>
                 </div>
               </div>
 
@@ -83,8 +82,9 @@ export default function ContactPage() {
                     Email
                   </h4>
                   <p className="text-sm text-gray-600">
-                   exports@indowoven.com
+                    exports@indowoven.com
                   </p>
+                  <p className="text-xs text-gray-500 mt-1">Responses within 24 hours</p>
                 </div>
               </div>
 
@@ -107,16 +107,41 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-sm font-medium text-eco-green-700">
-                    Phone
+                    WhatsApp / Call
                   </h4>
-                  <p className="text-sm text-gray-600">+91 7682887844</p>
                   <p className="text-sm text-gray-600">+91 8102294842</p>
-                  <p className="text-sm text-gray-600">+91 7070653591</p>
-                  <p className="text-sm text-gray-600">+91 7003837949</p>
-        
+                  <p className="text-xs text-gray-500 mt-1">For quick queries</p>
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="bg-eco-brown-100 rounded-xl p-5 md:p-8">
+            <h3 className="text-lg font-semibold text-eco-brown-800 mb-3">
+              Quick Facts
+            </h3>
+            <ul className="space-y-2 text-sm text-eco-brown-800">
+              <li className="flex items-start gap-2">
+                <span className="text-eco-brown-600 font-bold">✓</span>
+                <span>Minimum Order: 500 units</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-eco-brown-600 font-bold">✓</span>
+                <span>Lead Time: 30-45 days</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-eco-brown-600 font-bold">✓</span>
+                <span>Customization: Available</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-eco-brown-600 font-bold">✓</span>
+                <span>Shipping: Global</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-eco-brown-600 font-bold">✓</span>
+                <span>ISO 9001 Certified</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -124,29 +149,49 @@ export default function ContactPage() {
       {/* FAQs */}
       <div className="mt-8 md:mt-12">
         <h2 className="text-xl md:text-2xl font-semibold text-eco-green-800 mb-4 md:mb-6">
-          Frequently Asked Questions
+          Bulk Import FAQs
         </h2>
         <div className="space-y-4 md:space-y-6">
           {[
             {
               question: "What is the minimum order quantity?",
               answer:
-                "Our minimum order quantity varies by product type, but typically starts at 100 units for custom designs. For standard products, smaller quantities are available.",
+                "Our minimum order is 500 units per wallet style. For established partners with repeat orders, we offer flexible MOQ negotiations. This ensures wholesale pricing and consistent quality control.",
             },
             {
-              question: "How long does production take?",
+              question: "What is the lead time for bulk orders?",
               answer:
-                "Production time depends on the complexity of your design and order quantity. Typically, it takes 2-3 weeks for custom orders. Rush orders may be accommodated when possible.",
+                "Standard production time is 30-45 days from order confirmation. This includes quality checks, packaging, and documentation. Expedited options available for premium rush orders with additional surcharge.",
             },
             {
-              question: "Do you offer samples before full production?",
+              question: "Do you provide samples before bulk production?",
               answer:
-                "Yes, we offer sample production for custom designs. Sample fees are typically credited toward your full order upon approval.",
+                "Yes. We provide one complimentary sample for design verification. Additional samples are charged at cost. Sample approval required before production begins to ensure your complete satisfaction.",
             },
             {
-              question: "What sustainable materials do you use?",
+              question: "What customization options are available?",
               answer:
-                "We use a variety of eco-friendly materials including organic cotton, recycled polyester, hemp, jute, and other sustainable fibers. All our materials are certified for their environmental standards.",
+                "Full customization available: color selection, logo embossing, personalized packaging, metal hardware options, lining materials. Custom design consultation included with all bulk orders.",
+            },
+            {
+              question: "What are your payment terms?",
+              answer:
+                "We accept 40% advance payment with order confirmation, 60% before shipment. Bank transfer, LC, or PayPal available. Established buyers may qualify for NET 30 terms.",
+            },
+            {
+              question: "Do you handle shipping and customs documentation?",
+              answer:
+                "Yes. We manage FOB/CIF shipping to your destination and provide full customs documentation. DDP options available. We handle all export compliance for hassle-free imports.",
+            },
+            {
+              question: "Are your wallets certified?",
+              answer:
+                "Yes. ISO 9001 certified manufacturing. All leather is REACH compliant and OEKO-TEX certified. Full traceability documentation provided for B2B transparency.",
+            },
+            {
+              question: "What markets do you serve?",
+              answer:
+                "We actively serve UK, Europe, GCC countries, Australia, Japan, South Korea, and South Africa. Flexible payment and logistics options customized for each region.",
             },
           ].map((faq, index) => (
             <div
@@ -161,6 +206,30 @@ export default function ContactPage() {
               </p>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Trust Signals */}
+      <div className="mt-12 bg-gradient-to-r from-eco-green-50 to-eco-brown-50 rounded-2xl p-8 md:p-12">
+        <h2 className="text-2xl md:text-3xl font-bold text-center text-eco-green-800 mb-8">
+          Why Importers Trust IndoWoven
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="text-center">
+            <div className="text-3xl mb-2">🏭</div>
+            <h3 className="font-semibold text-eco-green-800 mb-2">Direct Factory</h3>
+            <p className="text-sm text-eco-green-700">No middlemen. Direct manufacturing partnership means competitive pricing and quality control.</p>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl mb-2">📋</div>
+            <h3 className="font-semibold text-eco-green-800 mb-2">Transparent Process</h3>
+            <p className="text-sm text-eco-green-700">Clear pricing, documented timelines, and regular progress updates throughout production.</p>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl mb-2">🌍</div>
+            <h3 className="font-semibold text-eco-green-800 mb-2">Global Support</h3>
+            <p className="text-sm text-eco-green-700">Dedicated team for international logistics, customs, and ongoing client relationships.</p>
+          </div>
         </div>
       </div>
     </div>

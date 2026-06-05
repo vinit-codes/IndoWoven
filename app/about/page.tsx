@@ -5,26 +5,26 @@ export default function AboutPage() {
   const TEAM = [
     {
       name: "Dr. Md. Ehtesham Hasan",
-      role: "Management, Marketing & Product Development",
-      desc: "Ph.D. in Mechanical Engineering from IIT (ISM) Dhanbad and M.Tech from NIT Durgapur. Currently Assistant Professor at KIIT with expertise in power hydraulics, dynamic modelling, and hydrostatic transmission systems. Published extensively in SCI journals and experienced in teaching Strength of Materials, Machine Design, and Advanced Mechanics of Solids.",
-      img: "/images/ethe.jpg",
+      role: "Strategic Leadership & Product Innovation",
+      desc: "Ph.D. in Mechanical Engineering from IIT (ISM) Dhanbad. Leading product development with expertise in manufacturing optimization, quality standards, and leather craftsmanship. Drives innovation in sustainable leather wallet production for global markets.",
+      img: "/images/Arquam.jpg",
     },
     {
       name: "Shahid Nezam",
-      role: "Head of Finance, Business Analytics & Strategic Planning",
-      desc: "Detail-oriented accounts professional with 10+ years of experience across finance and billing roles in the GCC. Skilled in invoicing, reconciliation, payroll, purchase orders, VAT/tax compliance, and ERP systems (Tally, Ramco, Navision). Holds an M.Com in Marketing & Finance.",
+      role: "Finance, Compliance & International Trade",
+      desc: "10+ years experience in GCC finance and international B2B operations. Expert in export documentation, VAT compliance, and multi-currency transactions. Ensures seamless financial operations for global distributors.",
       img: "/images/Shahid Nezam.jpg",
     },
     {
       name: "Vineeth Kundu",
-      role: "Marketting, Product Development",
-      desc: "Leads marketing strategies, branding, and digital presence while also developing and maintaining the company’s social platforms to ensure a strong market identity and seamless online experience. 2nd-year B.Tech Computer Science student at Silicon University, Bhubaneswar.",
-      img: "/images/vinit.jpg",
+      role: "Global Marketing & Brand Strategy",
+      desc: "Specializes in international market positioning and B2B brand development. Drives market penetration in UK, Europe, GCC, Australia, Japan, and South Korea through strategic digital presence.",
+      img: "/images/Vineeth kundu.webp",
     },
     {
       name: "Md Arquam Sayeed",
-      role: "Management, Sales & Export Operations",
-      desc: "Oversees client engagement and supply chain coordination — liaising with manufacturers, managing sales, and strengthening client relationships. 2nd-year B.Tech in Electronics & Instrumentation Engineering at Silicon University.",
+      role: "Export Operations & Client Relations",
+      desc: "Manages end-to-end export logistics, client engagement, and supply chain coordination. Expert in handling bulk orders, customs documentation, and building long-term partnerships with international retailers.",
       img: "/images/Arquam.jpg",
     },
   ];
@@ -34,41 +34,36 @@ export default function AboutPage() {
       {/* Hero Section */}
       <section className="mb-16 text-center">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-          Not Just Bags.{" "}
-          <span className="text-eco-green-600">Brand Statements.</span>
+          Premium Leather Wallets.{" "}
+          <span className="text-eco-green-600">Trusted Globally.</span>
         </h1>
         <p className="text-lg md:text-xl text-eco-green-700 max-w-3xl mx-auto">
-          IndoWoven creates premium eco-solutions that turn first impressions
-          into lasting brand love. Because plastic giveaways? That’s a branding
-          crime in 2025.
+          IndoWoven is your direct-source partner for high-quality leather wallets at wholesale prices. From India to the world — serving importers, retailers, and distributors across SA, UK, Europe, GCC, Australia, Japan, and South Korea.
         </p>
         <div className="mt-8 relative w-full h-[300px] sm:h-[400px] md:h-[500px] rounded-xl overflow-hidden shadow-xl">
           <Image
-            src="/images/background.webp"
-            alt="IndoWoven Impact"
+            src="/images/cover.webp"
+            alt="Premium Leather Wallets Export - IndoWoven"
             fill
             className="object-cover"
           />
         </div>
       </section>
 
-      {/* Brand Manifesto */}
+      {/* Why Choose Us */}
       <section className="mb-20 max-w-4xl mx-auto text-center">
         <h2 className="text-2xl md:text-3xl font-bold mb-6">
-          🌿 Welcome to the Future of Gifting.
+          Why Importers Choose IndoWoven
         </h2>
         <p className="text-md md:text-lg leading-relaxed text-eco-green-700">
-          You’re not here for boring. Neither are we. IndoWoven was built for
-          brands that give a damn — about impact, aesthetics, and the planet.
-          We’re the artisans of your brand’s first impression. Our products
-          aren’t just eco-friendly — they’re conversation starters.
+          We&apos;re not just a manufacturer — we&apos;re your wholesale partner. With zero first-deal pressure, transparent pricing, certified materials, and dedicated support for bulk orders, we help you build a profitable leather wallet business in your market. Our wallets are designed for retailers who demand premium quality at competitive wholesale rates.
         </p>
       </section>
 
       {/* Team Section */}
       <section className="mb-20">
         <h2 className="text-center text-2xl md:text-3xl font-bold mb-10">
-          Meet the People Behind IndoWoven
+          Leadership Team
         </h2>
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
           {TEAM.map(({ name, role, desc, img }, i) => (
@@ -94,20 +89,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Differentiators Section */}
+      {/* What Makes Us Different */}
       <section className="mb-20 grid md:grid-cols-3 gap-6 text-center">
         {[
           {
-            title: "♻ Zero-Guilt Materials",
-            desc: "Jute, canvas, bamboo, and biodegradable elements. No plastic. No fluff. No BS.",
+            title: "💎 Premium Full-Grain Leather",
+            desc: "Ethically sourced from certified tanneries. Every wallet meets international quality standards with guaranteed durability.",
           },
           {
-            title: "💼 Boardroom Ready",
-            desc: "Our products are made to impress CEOs, deans, and decision-makers. Subtle luxury meets green ethics.",
+            title: "💰 Wholesale Advantage",
+            desc: "Direct factory pricing with no middlemen. Volume discounts for 500+ units. Transparent cost breakdowns with zero hidden charges.",
           },
           {
-            title: "🎨 Custom Built",
-            desc: "Every detail — from weave to font — can be personalized to match your brand DNA.",
+            title: "🌍 Global Export Ready",
+            desc: "Certified documentation, customs support, and logistics coordination for SA, UK, Europe, GCC, Australia, Japan, and South Korea.",
           },
         ].map(({ title, desc }, i) => (
           <div
@@ -120,36 +115,34 @@ export default function AboutPage() {
         ))}
       </section>
 
-      {/* Mission Statement */}
+      {/* Our Commitment */}
       <section className="mb-20 bg-eco-green-100 p-8 rounded-2xl shadow-lg text-center">
         <h2 className="text-2xl md:text-3xl font-bold mb-4">
-          This Is Bigger Than Us.
+          Our Commitment to You
         </h2>
         <p className="text-md md:text-lg max-w-3xl mx-auto text-eco-green-800">
-          We exist to replace generic plastic junk with beautiful, sustainable,
-          and purposeful products. Because every time someone receives an
-          IndoWoven gift, they should feel:
+          Fresh to the export market, but laser-focused on building trust. We prioritize:
           <br />
           <strong className="text-eco-green-700">
-            “Damn. This brand gets it.”
+            Quality over shortcuts. Transparency over promises. Reliability over hype.
           </strong>
         </p>
       </section>
 
-      {/* Process Timeline */}
+      {/* How We Serve You */}
       <section className="mb-20">
         <h2 className="text-center text-2xl md:text-3xl font-bold mb-8">
-          How It Works
+          Your Import Journey With Us
         </h2>
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            ["👂 Discovery", "We get to know your vibe, audience, and goals."],
+            ["📋 Consultation", "Understand your market needs, volume, and customization requirements."],
             [
-              "✍ Design",
-              "Our designers whip up concepts tailored to your brand.",
+              "🎨 Design & Sampling",
+              "Create samples matching your brand specifications. Revisions until perfect.",
             ],
-            ["🛠 Production", "Ethically made, eco-first, and quality checked."],
-            ["🚚 Delivery", "Delivered on time with zero carbon guilt."],
+            ["✅ Production", "500+ unit minimum with ISO 9001 certified manufacturing. Regular quality checks."],
+            ["🚢 Delivery", "Door-to-door shipping with full documentation. 30-45 day standard lead time."],
           ].map(([title, desc], i) => (
             <div
               key={i}
@@ -162,20 +155,59 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Target Markets */}
+      <section className="mb-20">
+        <h2 className="text-center text-2xl md:text-3xl font-bold mb-8">
+          Serving Global Markets
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {[
+            "🇬🇧 United Kingdom",
+            "🇪🇺 Europe (EU/EFTA)",
+            "🇸🇦 Saudi Arabia & GCC",
+            "🇦🇺 Australia",
+            "🇯🇵 Japan",
+            "🇰🇷 South Korea",
+            "🇿🇦 South Africa",
+            "🌍 Other High-Potential Markets"
+          ].map((region, i) => (
+            <div key={i} className="bg-eco-brown-50 p-4 rounded-lg text-center">
+              <p className="font-semibold text-eco-green-800">{region}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Stats/Trust Builders */}
+      <section className="mb-20 grid md:grid-cols-3 gap-8">
+        {[
+          { number: "5", label: "Premium Wallet Styles" },
+          { number: "500+", label: "Minimum Order (Scalable)" },
+          { number: "30-45", label: "Days Lead Time" },
+          { number: "ISO 9001", label: "Certified Production" },
+          { number: "7", label: "Major Markets Served" },
+          { number: "100%", label: "Transparent Pricing" },
+        ].map(({ number, label }, i) => (
+          <div key={i} className="text-center">
+            <p className="text-4xl md:text-5xl font-bold text-eco-brown-600">{number}</p>
+            <p className="text-eco-green-700 font-medium mt-2">{label}</p>
+          </div>
+        ))}
+      </section>
+
       {/* Final CTA */}
       <section className="text-center bg-eco-green-700 text-white py-12 px-6 rounded-xl">
         <h2 className="text-2xl md:text-3xl font-bold mb-4">
-          Your Values. Our Craft. One Future.
+          Ready to Import Premium Leather Wallets?
         </h2>
         <p className="text-md md:text-lg mb-6 max-w-xl mx-auto">
-          Your next event or campaign doesn’t need another cheap pen. It needs
-          purpose.
+          Let&apos;s discuss your bulk order requirements and build your wallet business with India&apos;s most reliable wholesale partner.
         </p>
         <Link
           href="/contact"
           className="inline-block bg-white text-eco-green-700 font-medium px-6 py-3 rounded-md hover:bg-eco-green-100 transition"
         >
-          Lets Talk Impact →
+          Start Your First Order →
         </Link>
       </section>
     </div>

@@ -3,120 +3,54 @@
 import { useState } from "react";
 import ProductCard from "../../components/productCard";
 
-
-// Updated product data
+// Updated product data - Premium Leather Wallets
 const PRODUCTS = [
   {
     id: "1",
-    title: "Blue Jute file skin khaki shade",
-    description: "washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 13.5 x 9.5 x 0.5 inches.",
-    price: 19.99,
-    image: "/images/B File.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
+    title: "Classic Full-Grain Leather Wallet - Green",
+    description: "Premium full-grain leather wallet crafted for durability and luxury. Features hand-stitched construction with genuine leather accents. RFID-blocking technology. Perfect for high-end retail markets. Minimum order: 500 units.",
+    price: 4.50,
+    image: "/images/green3.webp",
+    category: "Leather Wallets",
+    tags: ["Premium", "Full-Grain", "RFID-Block"],
+  },
+  {
+    id: "2",
+    title: "Bifold Premium Leather Wallet - Brown",
+    description: "Sophisticated bifold wallet in natural leather. Multiple card slots with money compartment. Embossing available for branding. EU market standard compliance. MOQ: 500 units with 30-day turnaround.",
+    price: 5.20,
+    image: "/images/smallbrown1.webp",
+    category: "Leather Wallets",
+    tags: ["Premium", "Bifold", "Customizable"],
   },
 
   {
     id: "3",
-    title: "Laptop Blue",
-    description: "Laptop blue bag made from washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 14.5 x 10 x 2.5 inches.",
-    price: 19.99,
-    image: "/images/Bluebag3.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
+    title: "Compact Travel Wallet - Black",
+    description: "Slim-profile leather wallet ideal for minimalist travelers. Premium finish with genuine leather. Custom color and logo embossing available. Perfect for corporate gifting programs.",
+    price: 3.80,
+    image: "/images/blacksmall1.webp",
+    category: "Leather Wallets",
+    tags: ["Premium", "Slim", "Travel-Friendly"],
   },
   {
     id: "4",
-    title: "Blue Utility pouch mini",
-    description: "Blue mini utility pouch made from washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 6.5 x 4 x 1.5 inches.",
-    price: 19.99,
-    image: "/images/Bluebox1.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
-  },
-  {
-    id: "5",
-    title: "bluelapbag",
-    description: "washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 13.5 x 9.5 x 0.5 inches.",
-    price: 19.99,
-    image: "/images/bluelapbag1.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
+    title: "Premium Leather Cardholder - Brown",
+    description: "Luxury cardholder in cognac brown leather with metal accents. Holds up to 12 cards with RFID protection. Ideal for luxury market positioning. Bulk customization available.",
+    price: 2.90,
+    image: "/images/bigbrown1.webp",
+    category: "Leather Wallets",
+    tags: ["Premium", "Cardholder", "Luxury"],
   },
   {
     id: "6",
-    title: "Utility pouch mini",
-    description: "A mini utility pouch made from washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 6.5 x 4 x 1.5 inches.",
-    price: 19.99,
-    image: "/images/combobox1.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
+    title: "Executive Leather Wallet - Black",
+    description: "Top-tier executive wallet in genuine Italian leather. Double-stitched seams, genuine metal hardware. Premium box packaging included. Customization for corporate clients. MOQ: 500 units.",
+    price: 6.50,
+    image: "/images/blackbig1.webp",
+    category: "Leather Wallets",
+    tags: ["Premium", "Executive", "Italian"],
   },
-  {
-    id: "7",
-    title: "Laptop Grey",
-    description: "Stylish grey laptop bag made from washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 14.5 x 10 x 2.5 inches.",
-    price: 19.99,
-    image: "/images/Greybag1.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
-  },
-  {
-    id: "8",
-    title: "Utility pouch mini",
-    description: "A mini utility pouch made from washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 6.5 x 4 x 1.5 inches.",
-    price: 19.99,
-    image: "/images/utilitypouch1.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
-  },
-  {
-    id: "9",
-    title: "Jute file skin khaki shade",
-    description: "washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 13.5 x 9.5 x 0.5 inches.",
-    price: 19.99,
-    image: "/images/K File s.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
-  },
-  {
-    id: "10",
-    title: "Laptop Navy blue",
-    description: "Washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 14.5 x 10 x 2.5 inches.",
-    price: 19.99,
-    image: "/images/navy.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
-  },
-
-  {
-    id: "11",
-    title: "Laptop Maroon",
-    description: "Stylish laptop bag made from washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 14.5 x 10 x 2.5 inches.",
-    price: 19.99,
-    image: "/images/purplebag1.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
-  },
-  {
-    id: "12",
-    title: "jute pouches",
-    description: "Eco friendly handmade jute pouches..",
-    image: "/images/jutepouch1.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
-   
-  },
-  {
-    id: "13",
-    title: "Passport case",
-    description: "washed, dyed and smoothened jute/burlap with premium vintage hunter leather accents. Fitted with export-quality hardware and a long-lasting durable YKK zipper. Dimensions: 5.75 x 4 inches.",
-    image: "/images/purse1.webp",
-    category: "General",
-    tags: ["Eco-friendly"],
-
-  },
-
 ];
 
 export default function ProductsPage() {
@@ -144,13 +78,13 @@ export default function ProductsPage() {
         {/* Headline */}
         <header className="text-center mb-12">
           <h1 className="text-3xl md:text-5xl font-bold text-eco-green-800">
-            Minimum order quantity - 50 
+            Minimum Order Quantity: 500 Units - Wholesale Leather Wallets 
           </h1>
           <p className="mt-3 text-md md:text-lg text-eco-green-700 max-w-2xl mx-auto">
-            Browse our collection of eco-friendly products crafted from
-            ethically sourced materials—perfect for businesses looking to
-            elevate their brand image while making a positive environmental
-            impact.
+            Premium leather wallets for global distributors and retailers. Direct factory pricing with
+            customization available. Served with fully documented certifications and
+            full logistics support for UK, Europe, GCC, Australia, Japan, South Korea,
+            and South Africa.
           </p>
         </header>
 
@@ -160,12 +94,12 @@ export default function ProductsPage() {
           <div className="flex flex-wrap gap-2">
             {[
               { label: "All", value: null },
-              { label: "Gift Kits", value: "Gift Kit" },
-              { label: "Jute Files", value: "Stationery" },
-              { label: "College & School Bags", value: "School" },
-              { label: "Premium Canvas Bags", value: "Gift" },
-              { label: "Jewellery Bags", value: "Jewellery" },
-              { label: "Accessories", value: "Accessories" },
+              { label: "All Wallets", value: "Leather Wallets" },
+              { label: "Full-Grain Leather", value: "Full-Grain" },
+              { label: "Slim & Travel", value: "Slim" },
+              { label: "Executive", value: "Executive" },
+              { label: "Cardholders", value: "Cardholder" },
+              { label: "RFID Protected", value: "RFID" },
             ].map(({ label, value }) => (
               <button
                 key={label}
@@ -229,18 +163,18 @@ export default function ProductsPage() {
         {/* CTA */}
         <div className="mt-16 bg-eco-brown-100 rounded-2xl p-8 md:p-12 text-center shadow-inner">
           <h2 className="text-2xl md:text-3xl font-bold text-eco-brown-800 mb-4">
-            Need a Custom Solution?
+            Ready to Place Your First Order?
           </h2>
           <p className="text-md md:text-lg text-eco-brown-700 mb-6 max-w-2xl mx-auto">
-            We specialize in crafting custom bag designs tailored to your
+            Get volume pricing, customization options, and expert guidance. Our team is ready to support
             brand’s vibe. From materials to branding—we’ll handle everything
-            end-to-end.
+            
           </p>
           <a
             href="/contact"
             className="inline-block px-6 py-3 bg-eco-brown-700 text-white font-semibold rounded-lg hover:bg-eco-brown-800 transition"
           >
-            Request a Custom Design
+            Get a Quotation Now
           </a>
         </div>
       </div>

@@ -30,7 +30,6 @@ export default function Navbar() {
         <nav className="hidden md:flex space-x-6 items-center">
           <Link href="/">Home</Link>
           <Link href="/products">Products</Link>
-          <Link href="/mockups">Mockups</Link>
           <Link href="/about">About</Link>
           <Link href="/contact" className="btn-primary">
             Contact
@@ -57,9 +56,6 @@ export default function Navbar() {
           </Link>
           <Link href="/products" onClick={() => setOpen(false)}>
             Products
-          </Link>
-          <Link href="/mockups" onClick={() => setOpen(false)}>
-            Mockups
           </Link>
           <Link href="/about" onClick={() => setOpen(false)}>
             About
