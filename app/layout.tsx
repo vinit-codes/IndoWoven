@@ -4,11 +4,11 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 
 export const metadata: Metadata = {
-  title: "IndoWoven | Bulk Eco-Friendly Canvas Bags & Kits for Businesses",
+  title: "IndoWoven | Private-Label Leather Wallets from India",
   description:
-    "IndoWoven supplies high-quality, sustainable canvas school bags and kits for businesses. Order customizable eco-friendly bags in bulk to uplift your brand responsibly.",
+    "IndoWoven supplies private-label leather wallets for international brands, retailers and distributors, with flexible MOQ, sample approval and export coordination from India.",
   keywords:
-    "IndoWoven, bulk canvas bags, eco-friendly school bags, sustainable kits, custom canvas bags, corporate gifting, branded eco bags, wholesale eco-friendly bags, B2B eco bags",
+    "IndoWoven, private-label wallets, leather wallets, Indian wallet exporter, B2B leather goods, custom wallets, wholesale wallets",
   authors: [{ name: "IndoWoven" }],
   metadataBase: new URL("https://www.indowoven.com"),
   openGraph: {
