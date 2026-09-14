@@ -11,7 +11,7 @@ interface FormData {
   company: string;
 }
 
-// Define the error type for EmailJS
+// EmailJS may return service-specific details that are not part of Error.
 interface EmailJSError {
   text?: string;
   status?: number;
@@ -34,7 +34,7 @@ export default function ContactForm() {
   }>({ type: null, message: "" });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -54,12 +54,12 @@ export default function ContactForm() {
     try {
       console.log("Attempting to send email...");
 
-      // Use the form reference approach which is more reliable
+      // Send the native form so field names stay aligned with the EmailJS template.
       const result = await emailjs.sendForm(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
         formRef.current,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
       );
 
       console.log("Email sent successfully:", result.text);
@@ -69,7 +69,7 @@ export default function ContactForm() {
         message: "Thank you for your message! We'll get back to you soon.",
       });
 
-      // Clear form
+      // Reset the controlled fields only after EmailJS confirms delivery.
       setFormData({
         from_name: "",
         from_email: "",
@@ -80,7 +80,6 @@ export default function ContactForm() {
     } catch (error) {
       console.error("Error sending email:", error);
 
-      // Cast the error to our EmailJSError type
       const emailJSError = error as EmailJSError;
 
       setSubmitStatus({

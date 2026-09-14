@@ -22,7 +22,12 @@ export default function ProductCard({
     <Link href={`/products/${id}`} className="group">
       <div className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 group-hover:scale-[1.02]">
         <div className="relative w-full h-64 bg-gray-100 flex items-center justify-center">
-          <Image src={image} alt={title} fill className="object-contain group-hover:scale-105 transition-transform duration-300" />
+          <Image
+            src={image}
+            alt={title}
+            fill
+            className="object-contain group-hover:scale-105 transition-transform duration-300"
+          />
           <div className="absolute top-4 left-4 bg-eco-green-500 text-white px-2 py-1 rounded-md text-sm font-medium">
             {category}
           </div>
@@ -52,7 +57,11 @@ export default function ProductCard({
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                window.open("https://wa.me/918102294842", "_blank", "noopener,noreferrer");
+                window.open(
+                  "https://wa.me/918102294842",
+                  "_blank",
+                  "noopener,noreferrer",
+                );
               }}
               className="bg-eco-green-500 hover:bg-eco-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-300"
             >

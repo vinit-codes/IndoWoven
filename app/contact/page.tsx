@@ -7,7 +7,10 @@ export default function ContactPage() {
         Get Your Bulk Leather Wallet Quote
       </h1>
       <p className="text-sm md:text-base text-eco-green-700 mb-6 md:mb-8 max-w-3xl">
-        Planning to import premium leather wallets? Our team is ready to provide volume pricing, customization options, and full logistics support. Fill out the form below and we&apos;ll respond within 24 hours with a detailed quotation.
+        Planning to import premium leather wallets? Our team is ready to provide
+        volume pricing, customization options, and full logistics support. Fill
+        out the form below and we&apos;ll respond within 24 hours with a
+        detailed quotation.
       </p>
 
       <div className="grid md:grid-cols-3 gap-6 md:gap-12">
@@ -53,10 +56,10 @@ export default function ContactPage() {
                   <h4 className="text-sm font-medium text-eco-green-700">
                     Location
                   </h4>
-                  <p className="text-sm text-gray-600">
-                    Kolkata, India
+                  <p className="text-sm text-gray-600">Kolkata, India</p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    Leading leather manufacturing hub
                   </p>
-                  <p className="text-xs text-gray-500 mt-1">Leading leather manufacturing hub</p>
                 </div>
               </div>
 
@@ -81,10 +84,10 @@ export default function ContactPage() {
                   <h4 className="text-sm font-medium text-eco-green-700">
                     Email
                   </h4>
-                  <p className="text-sm text-gray-600">
-                    exports@indowoven.com
+                  <p className="text-sm text-gray-600">exports@indowoven.com</p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    Responses within 24 hours
                   </p>
-                  <p className="text-xs text-gray-500 mt-1">Responses within 24 hours</p>
                 </div>
               </div>
 
@@ -110,7 +113,9 @@ export default function ContactPage() {
                     WhatsApp / Call
                   </h4>
                   <p className="text-sm text-gray-600">+91 8102294842</p>
-                  <p className="text-xs text-gray-500 mt-1">For quick queries</p>
+                  <p className="text-xs text-gray-500 mt-1">
+                    For quick queries
+                  </p>
                 </div>
               </div>
             </div>
@@ -217,18 +222,33 @@ export default function ContactPage() {
         <div className="grid md:grid-cols-3 gap-6">
           <div className="text-center">
             <div className="text-3xl mb-2">🏭</div>
-            <h3 className="font-semibold text-eco-green-800 mb-2">Direct Factory</h3>
-            <p className="text-sm text-eco-green-700">No middlemen. Direct manufacturing partnership means competitive pricing and quality control.</p>
+            <h3 className="font-semibold text-eco-green-800 mb-2">
+              Direct Factory
+            </h3>
+            <p className="text-sm text-eco-green-700">
+              No middlemen. Direct manufacturing partnership means competitive
+              pricing and quality control.
+            </p>
           </div>
           <div className="text-center">
             <div className="text-3xl mb-2">📋</div>
-            <h3 className="font-semibold text-eco-green-800 mb-2">Transparent Process</h3>
-            <p className="text-sm text-eco-green-700">Clear pricing, documented timelines, and regular progress updates throughout production.</p>
+            <h3 className="font-semibold text-eco-green-800 mb-2">
+              Transparent Process
+            </h3>
+            <p className="text-sm text-eco-green-700">
+              Clear pricing, documented timelines, and regular progress updates
+              throughout production.
+            </p>
           </div>
           <div className="text-center">
             <div className="text-3xl mb-2">🌍</div>
-            <h3 className="font-semibold text-eco-green-800 mb-2">Global Support</h3>
-            <p className="text-sm text-eco-green-700">Dedicated team for international logistics, customs, and ongoing client relationships.</p>
+            <h3 className="font-semibold text-eco-green-800 mb-2">
+              Global Support
+            </h3>
+            <p className="text-sm text-eco-green-700">
+              Dedicated team for international logistics, customs, and ongoing
+              client relationships.
+            </p>
           </div>
         </div>
       </div>

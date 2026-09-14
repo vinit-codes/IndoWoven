@@ -28,7 +28,7 @@ export default function AboutPage() {
       img: "/images/Arquam.jpg",
     },
   ];
-  
+
   return (
     <div className="container-custom py-10 px-4 md:px-8 text-eco-green-800">
       {/* Hero Section */}
@@ -38,7 +38,10 @@ export default function AboutPage() {
           <span className="text-eco-green-600">Trusted Globally.</span>
         </h1>
         <p className="text-lg md:text-xl text-eco-green-700 max-w-3xl mx-auto">
-          IndoWoven is your direct-source partner for high-quality leather wallets at wholesale prices. From India to the world — serving importers, retailers, and distributors across SA, UK, Europe, GCC, Australia, Japan, and South Korea.
+          IndoWoven is your direct-source partner for high-quality leather
+          wallets at wholesale prices. From India to the world — serving
+          importers, retailers, and distributors across SA, UK, Europe, GCC,
+          Australia, Japan, and South Korea.
         </p>
         <div className="mt-8 relative w-full h-[300px] sm:h-[400px] md:h-[500px] rounded-xl overflow-hidden shadow-xl">
           <Image
@@ -56,7 +59,12 @@ export default function AboutPage() {
           Why Importers Choose IndoWoven
         </h2>
         <p className="text-md md:text-lg leading-relaxed text-eco-green-700">
-          We&apos;re not just a manufacturer — we&apos;re your wholesale partner. With zero first-deal pressure, transparent pricing, certified materials, and dedicated support for bulk orders, we help you build a profitable leather wallet business in your market. Our wallets are designed for retailers who demand premium quality at competitive wholesale rates.
+          We&apos;re not just a manufacturer — we&apos;re your wholesale
+          partner. With zero first-deal pressure, transparent pricing, certified
+          materials, and dedicated support for bulk orders, we help you build a
+          profitable leather wallet business in your market. Our wallets are
+          designed for retailers who demand premium quality at competitive
+          wholesale rates.
         </p>
       </section>
 
@@ -121,10 +129,12 @@ export default function AboutPage() {
           Our Commitment to You
         </h2>
         <p className="text-md md:text-lg max-w-3xl mx-auto text-eco-green-800">
-          Fresh to the export market, but laser-focused on building trust. We prioritize:
+          Fresh to the export market, but laser-focused on building trust. We
+          prioritize:
           <br />
           <strong className="text-eco-green-700">
-            Quality over shortcuts. Transparency over promises. Reliability over hype.
+            Quality over shortcuts. Transparency over promises. Reliability over
+            hype.
           </strong>
         </p>
       </section>
@@ -136,13 +146,22 @@ export default function AboutPage() {
         </h2>
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            ["📋 Consultation", "Understand your market needs, volume, and customization requirements."],
+            [
+              "📋 Consultation",
+              "Understand your market needs, volume, and customization requirements.",
+            ],
             [
               "🎨 Design & Sampling",
               "Create samples matching your brand specifications. Revisions until perfect.",
             ],
-            ["✅ Production", "500+ unit minimum with ISO 9001 certified manufacturing. Regular quality checks."],
-            ["🚢 Delivery", "Door-to-door shipping with full documentation. 30-45 day standard lead time."],
+            [
+              "✅ Production",
+              "500+ unit minimum with ISO 9001 certified manufacturing. Regular quality checks.",
+            ],
+            [
+              "🚢 Delivery",
+              "Door-to-door shipping with full documentation. 30-45 day standard lead time.",
+            ],
           ].map(([title, desc], i) => (
             <div
               key={i}
@@ -169,7 +188,7 @@ export default function AboutPage() {
             "🇯🇵 Japan",
             "🇰🇷 South Korea",
             "🇿🇦 South Africa",
-            "🌍 Other High-Potential Markets"
+            "🌍 Other High-Potential Markets",
           ].map((region, i) => (
             <div key={i} className="bg-eco-brown-50 p-4 rounded-lg text-center">
               <p className="font-semibold text-eco-green-800">{region}</p>
@@ -189,7 +208,9 @@ export default function AboutPage() {
           { number: "100%", label: "Transparent Pricing" },
         ].map(({ number, label }, i) => (
           <div key={i} className="text-center">
-            <p className="text-4xl md:text-5xl font-bold text-eco-brown-600">{number}</p>
+            <p className="text-4xl md:text-5xl font-bold text-eco-brown-600">
+              {number}
+            </p>
             <p className="text-eco-green-700 font-medium mt-2">{label}</p>
           </div>
         ))}
@@ -201,7 +222,8 @@ export default function AboutPage() {
           Ready to Import Premium Leather Wallets?
         </h2>
         <p className="text-md md:text-lg mb-6 max-w-xl mx-auto">
-          Let&apos;s discuss your bulk order requirements and build your wallet business with India&apos;s most reliable wholesale partner.
+          Let&apos;s discuss your bulk order requirements and build your wallet
+          business with India&apos;s most reliable wholesale partner.
         </p>
         <Link
           href="/contact"
