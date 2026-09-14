@@ -1,39 +1,41 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 
 export const metadata: Metadata = {
-  title: "IndoWoven | Private-Label Leather Wallets from India",
+  title: "IndoWoven | Leather Wallet Manufacturer & Exporter from India",
   description:
-    "IndoWoven supplies private-label leather wallets for international brands, retailers and distributors, with flexible MOQ, sample approval and export coordination from India.",
+    "Source private-label leather wallets from India with custom branding, flexible MOQ, sample approval, managed quality checks and worldwide export support.",
   keywords:
-    "IndoWoven, private-label wallets, leather wallets, Indian wallet exporter, B2B leather goods, custom wallets, wholesale wallets",
+    "IndoWoven, leather wallet manufacturer India, leather wallet exporter India, private-label wallets, custom leather wallets, wholesale wallets, B2B leather goods",
   authors: [{ name: "IndoWoven" }],
-  metadataBase: new URL("https://www.indowoven.com"),
+  metadataBase: new URL("https://www.indowoven.in"),
   openGraph: {
-    title: "IndoWoven | Bulk Eco-Friendly Canvas Bags & Kits for Businesses",
+    title: "IndoWoven | Leather Wallet Manufacturer & Exporter from India",
     description:
-      "Buy sustainable, customizable canvas school bags and kits in bulk from IndoWoven. Perfect for corporate gifting and branding with an eco-friendly touch.",
-    url: "https://www.indowoven.com",
+      "Private-label leather wallets for global brands, retailers and distributors—with custom branding, flexible MOQ and export support from India.",
+    url: "https://www.indowoven.in",
     siteName: "IndoWoven",
     images: [
       {
-        url: "https://www.indowoven.com/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "IndoWoven eco-friendly canvas bags and kits",
+        url: "/images/wallets/group/ChatGPT Image Sep 8, 2026, 12_36_29 PM.png",
+        width: 1448,
+        height: 1086,
+        alt: "IndoWoven private-label leather wallet collection",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "IndoWoven | Bulk Eco-Friendly Canvas Bags & Kits for Businesses",
+    title: "IndoWoven | Leather Wallet Manufacturer & Exporter from India",
     description:
-      "Sustainable, bulk custom canvas bags and kits for businesses looking to uplift their brand while caring for the planet.",
-    images: ["https://www.indowoven.com/images/twitter-image.jpg"],
+      "Private-label leather wallets with custom branding, flexible MOQ and worldwide export support from India.",
+    images: [
+      "/images/wallets/group/ChatGPT Image Sep 8, 2026, 12_36_29 PM.png",
+    ],
   },
   robots: {
     index: true,
@@ -54,6 +56,11 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: "#4a6741",
 };
 
@@ -82,7 +89,6 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
 
         {/* Meta */}
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta charSet="UTF-8" />
         <meta name="theme-color" content="#4a6741" />
         <meta name="msapplication-TileColor" content="#ffffff" />
@@ -97,8 +103,10 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "IndoWoven",
-              url: "https://www.indowoven.com",
-              logo: "https://www.indowoven.com/images/logo.png",
+              description:
+                "Indian manufacturer and exporter of private-label leather wallets for international B2B buyers.",
+              url: "https://www.indowoven.in",
+              logo: "https://www.indowoven.in/images/logo1.png",
               sameAs: [
                 "https://www.linkedin.com/company/indowoven",
                 "https://www.instagram.com/indowoven",

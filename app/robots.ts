@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: [], // ✅ Adjust if you have real admin/private routes
     },
-    sitemap: "https://www.indowoven.com/sitemap.xml",
+    sitemap: "https://www.indowoven.in/sitemap.xml",
   };
 }
