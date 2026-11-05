@@ -7,7 +7,7 @@ export default function AboutPage() {
       name: "Dr. Md. Ehtesham Hasan",
       role: "Strategic Leadership & Product Innovation",
       desc: "Ph.D. in Mechanical Engineering from IIT (ISM) Dhanbad. Leading product development with expertise in manufacturing optimization, quality standards, and leather craftsmanship. Drives innovation in sustainable leather wallet production for global markets.",
-      img: "/images/Arquam.jpg",
+      img: "/images/ehetsam.jpeg",
     },
     {
       name: "Shahid Nezam",
