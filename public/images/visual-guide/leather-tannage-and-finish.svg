@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+<title>One tannage can have several outcomes in the finished sample</title>
+<defs>
+<pattern id="grain" width="28" height="24" patternUnits="userSpaceOnUse">
+  <path d="M1 7q5-4 9 0m5 4q4-3 8 0M4 18q3-3 6 0m7 2 5-2" fill="none" stroke="#faf0da" stroke-opacity=".23" stroke-width="1.2"/>
+  <circle cx="22" cy="3" r="1" fill="#392819" opacity=".25"/>
+</pattern>
+</defs>
+<path d="M0 0h640v400H0z" fill="#eee5d7"/>
+<g font-family="Arial,sans-serif" fill="#283529"><rect x="52" y="107" width="240" height="150" rx="12" fill="#bb875e" stroke="#64422e" stroke-width="1.5"/><rect x="52" y="107" width="240" height="150" rx="12" fill="url(#grain)"/><rect x="347" y="107" width="240" height="150" rx="12" fill="#756759" stroke="#64422e" stroke-width="1.5"/><rect x="347" y="107" width="240" height="150" rx="12" fill="url(#grain)"/><text x="172" y="302" font-size="19" text-anchor="middle" fill="#283529" font-weight="600">Vegetable tannage</text><text x="467" y="302" font-size="19" text-anchor="middle" fill="#283529" font-weight="600">Chrome tannage</text><text x="320" y="350" font-size="18" text-anchor="middle" fill="#283529" font-weight="600">Ask for the actual swatch and temper</text></g></svg>

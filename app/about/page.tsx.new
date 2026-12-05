@@ -7,25 +7,25 @@ export default function AboutPage() {
       name: "Dr. Md. Ehtesham Hasan",
       role: "Strategic Leadership & Product Innovation",
       desc: "Ph.D. in Mechanical Engineering from IIT (ISM) Dhanbad. Leading product development with expertise in manufacturing optimization, quality standards, and leather craftsmanship. Drives innovation in sustainable leather wallet production for global markets.",
-      img: "/images/Arquam.jpg",
+      img: "/images/team/md-ehtesham-hasan.webp",
     },
     {
       name: "Shahid Nezam",
       role: "Finance, Compliance & International Trade",
       desc: "10+ years experience in GCC finance and international B2B operations. Expert in export documentation, VAT compliance, and multi-currency transactions. Ensures seamless financial operations for global distributors.",
-      img: "/images/Shahid Nezam.jpg",
+      img: "/images/team/shahid-nezam.webp",
     },
     {
       name: "Vineeth Kundu",
       role: "Global Marketing & Brand Strategy",
       desc: "Specializes in international market positioning and B2B brand development. Drives market penetration in UK, Europe, GCC, Australia, Japan, and South Korea through strategic digital presence.",
-      img: "/images/Vineeth kundu.webp",
+      img: "/images/team/vineeth-kundu.webp",
     },
     {
       name: "Md Arquam Sayeed",
       role: "Export Operations & Client Relations",
       desc: "Manages end-to-end export logistics, client engagement, and supply chain coordination. Expert in handling bulk orders, customs documentation, and building long-term partnerships with international retailers.",
-      img: "/images/Arquam.jpg",
+      img: "/images/team/md-arquam-sayeed.webp",
     },
   ];
   
@@ -42,7 +42,7 @@ export default function AboutPage() {
         </p>
         <div className="mt-8 relative w-full h-[300px] sm:h-[400px] md:h-[500px] rounded-xl overflow-hidden shadow-xl">
           <Image
-            src="/images/cover.webp"
+            src="/images/wallet-collection-display.webp"
             alt="Premium Leather Wallets Export - IndoWoven"
             fill
             className="object-cover"

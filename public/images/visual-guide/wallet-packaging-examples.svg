@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+<title>Two packaging examples: a rigid box and a paper sleeve</title>
+<defs>
+<pattern id="grain" width="28" height="24" patternUnits="userSpaceOnUse">
+  <path d="M1 7q5-4 9 0m5 4q4-3 8 0M4 18q3-3 6 0m7 2 5-2" fill="none" stroke="#faf0da" stroke-opacity=".23" stroke-width="1.2"/>
+  <circle cx="22" cy="3" r="1" fill="#392819" opacity=".25"/>
+</pattern>
+</defs>
+<path d="M0 0h640v400H0z" fill="#eee5d7"/>
+<g font-family="Arial,sans-serif" fill="#283529"><path d="M76 159l164-43 65 44-165 46z" fill="#d1a77c" stroke="#77543b" stroke-width="2"/><path d="M76 159l64 47v59l-64-45zm64 47l165-46v59l-165 46z" fill="#a8744c" stroke="#77543b" stroke-width="2"/><path d="M361 130l190 11 18 106-184-2z" fill="#5b6b55" stroke="#394735" stroke-width="2"/><path d="M367 146l186 10" stroke="#e3dfcd" stroke-width="2"/><rect x="421" y="175" width="83" height="37" rx="1" fill="#f5e9d7"/><text x="181" y="326" font-size="22" text-anchor="middle" fill="#283529" font-weight="600">Rigid box</text><text x="467" y="326" font-size="22" text-anchor="middle" fill="#283529" font-weight="600">Paper sleeve</text></g></svg>

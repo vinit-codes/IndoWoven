@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+<title>Evaluate the specification, quote and approved sample in order</title>
+<defs>
+<pattern id="grain" width="28" height="24" patternUnits="userSpaceOnUse">
+  <path d="M1 7q5-4 9 0m5 4q4-3 8 0M4 18q3-3 6 0m7 2 5-2" fill="none" stroke="#faf0da" stroke-opacity=".23" stroke-width="1.2"/>
+  <circle cx="22" cy="3" r="1" fill="#392819" opacity=".25"/>
+</pattern>
+</defs>
+<path d="M0 0h640v400H0z" fill="#eee5d7"/>
+<g font-family="Arial,sans-serif" fill="#283529"><circle cx="90" cy="183" r="49" fill="#d7aa83"/><text x="90" y="194" font-size="31" text-anchor="middle" fill="#283529" font-weight="600">1</text><text x="90" y="280" font-size="21" text-anchor="middle" fill="#283529" font-weight="600">Specification</text><path d="M150 183L261 183" fill="none" stroke="#52634e" stroke-width="2"/><path d="M250 175l12 8-12 8" fill="none" stroke="#52634e" stroke-width="2"/><circle cx="321" cy="183" r="49" fill="#c4aa7e"/><text x="321" y="194" font-size="31" text-anchor="middle" fill="#283529" font-weight="600">2</text><text x="321" y="280" font-size="21" text-anchor="middle" fill="#283529" font-weight="600">Quote</text><path d="M381 183L492 183" fill="none" stroke="#52634e" stroke-width="2"/><path d="M481 175l12 8-12 8" fill="none" stroke="#52634e" stroke-width="2"/><circle cx="552" cy="183" r="49" fill="#748368"/><text x="552" y="194" font-size="31" text-anchor="middle" fill="#283529" font-weight="600">3</text><text x="552" y="280" font-size="21" text-anchor="middle" fill="#283529" font-weight="600">Sample</text></g></svg>

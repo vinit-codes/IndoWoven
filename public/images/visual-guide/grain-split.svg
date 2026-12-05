@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+<title>Inner layer after a split</title>
+<defs>
+<pattern id="grain" width="28" height="24" patternUnits="userSpaceOnUse">
+  <path d="M1 7q5-4 9 0m5 4q4-3 8 0M4 18q3-3 6 0m7 2 5-2" fill="none" stroke="#faf0da" stroke-opacity=".23" stroke-width="1.2"/>
+  <circle cx="22" cy="3" r="1" fill="#392819" opacity=".25"/>
+</pattern>
+</defs>
+<path d="M0 0h640v400H0z" fill="#eee4d6"/>
+<g font-family="Arial,sans-serif" fill="#283529"><path d="M95 163h450v112H95z" fill="#a66b45"/><path d="M95 163h450v112H95z" fill="url(#grain)"/><path d="M95 163h450" fill="none" stroke="#715641" stroke-width="9"/><path d="M95 215h450" opacity=".6" stroke="#f5ddc1" stroke-dasharray="6 5" stroke-width="2"/><path d="M95 105q112-29 225 0t225 0" fill="none" stroke="#715641" stroke-dasharray="7 7" stroke-width="4"/><text x="320" y="320" font-size="24" text-anchor="middle" fill="#283529" font-weight="600">Inner layer</text></g></svg>

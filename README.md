@@ -1,73 +1,24 @@
-# Wild & Woven - Eco-Friendly Bags Website
+# IndoWoven
 
-A Next.js website for Wild & Woven, a company specializing in eco-friendly, customizable bags for businesses.
+Next.js App Router site for private-label, custom and wholesale leather wallet enquiries from India.
 
-## Features
-
-- Responsive design optimized for all devices
-- Product catalog with filtering capabilities
-- Contact form with EmailJS integration
-- SEO optimized with proper metadata
-- PWA ready with manifest and icons
-
-## Tech Stack
-
-- Next.js 15
-- React 19
-- TypeScript
-- Tailwind CSS
-- EmailJS for form handling
-
-## Development
-
-To run the development server:
+## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+Open [localhost:3000](http://localhost:3000). Run `npm run lint`, `npx tsc --noEmit`, `npm run test:buyer` and `npm run build` before release. Run `npm start` to serve the production build locally.
 
-## Production Deployment
+## Environment
 
-### Method 1: Manual Deployment
+The enquiry form uses the WhatsApp destination in `lib/site.ts`. It opens a draft for the buyer to review and send. Buyers can copy longer enquiries before opening the chat, or use the direct email link. The enquiry flow requires no provider credentials.
 
-Run the deployment script:
+Set `NEXT_PUBLIC_GA4_MEASUREMENT_ID` only after completing the analytics setup in the [growth release handover](docs/seo/GROWTH_HANDOVER.md). Vercel Preview builds apply noindex automatically. Set `SITE_INDEXABLE=0` before building and starting other preview environments.
 
-```bash
-./deploy.sh
-```
+## Content and imagery
 
-Then start the production server:
+The model data and gallery alt text are in `lib/wallets.ts`. The review-gated Insights articles live in `lib/insights.ts`. Run the reusable encoder documented in the [image audit](docs/seo/IMAGE_ASSET_AUDIT.md) to add a WebP source file. Verify model and photo provenance before presenting images as actual samples.
 
-```bash
-npm start
-```
-
-### Method 2: Vercel Deployment
-
-1. Create an account at [Vercel](https://vercel.com)
-2. Connect your repository
-3. Configure the environment variables in the Vercel dashboard:
-   - `NEXT_PUBLIC_EMAILJS_SERVICE_ID`
-   - `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`
-   - `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`
-   - `NEXT_PUBLIC_SITE_URL`
-4. Deploy!
-
-## Environment Variables
-
-Create a `.env.local` file in the root directory with the following:
-
-```
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-## Making Changes
-
-- **Content**: Update text in the corresponding page files in `app/` directory
-- **Styling**: Modify `globals.css` or component-specific styles
-- **Images**: Place in the `public/images` directory
+The [growth handover](docs/seo/GROWTH_HANDOVER.md) covers comparison, brief storage, print templates and WhatsApp handoff.

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { contact } from "../lib/site";
 
 interface ProductCardProps {
   id: string;
@@ -58,7 +59,7 @@ export default function ProductCard({
               onClick={(e) => {
                 e.stopPropagation();
                 window.open(
-                  "https://wa.me/918102294842",
+                  contact.whatsapp,
                   "_blank",
                   "noopener,noreferrer",
                 );

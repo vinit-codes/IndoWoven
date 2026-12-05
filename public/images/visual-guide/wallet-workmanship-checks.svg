@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img">
+  <title>Detail checks for stitch spacing, edge finish and logo placement</title>
+  <path fill="#eee5d7" d="M0 0h640v400H0z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="30" y="91" width="176" height="179" rx="12" fill="#b78057" stroke="#654830" stroke-width="4"/>
+    <path d="M47 193q55-60 142-59m-140 89q57-61 139-58" fill="none" stroke="#765135" stroke-width="4"/>
+    <path d="M51 206q54-59 137-57" fill="none" stroke="#f6dfb9" stroke-width="5" stroke-dasharray="9 9"/>
+    <rect x="232" y="91" width="176" height="179" rx="12" fill="#e3dcc9" stroke="#796952" stroke-width="4"/>
+    <path d="M251 144h113q24 0 24 23v27H251z" fill="#b78057" stroke="#654830" stroke-width="4"/>
+    <path d="M251 169h110q27 0 27 25v5H251z" fill="#a99171" stroke="#654830" stroke-width="4"/>
+    <path d="M251 193h137v20q0 12-14 12H251z" fill="#596a54" stroke="#354c3c" stroke-width="4"/>
+    <path d="M259 207h120" stroke="#a6b099" stroke-width="3"/>
+    <rect x="434" y="91" width="176" height="179" rx="12" fill="#b78057" stroke="#654830" stroke-width="4"/>
+    <path d="M452 238h140m-129-97v88m117-88v88" fill="none" stroke="#f0cfa4" stroke-width="3" stroke-dasharray="6 6"/>
+    <rect x="474" y="140" width="96" height="75" rx="8" fill="#a66e48" stroke="#765135" stroke-width="3"/>
+    <text x="522" y="192" fill="#553a27" text-anchor="middle" font-family="Georgia,serif" font-size="43">IW</text>
+  </g>
+  <g fill="#283529" font-family="Arial,sans-serif" font-weight="600" font-size="25" text-anchor="middle">
+    <text x="118" y="311">Stitch spacing</text>
+    <text x="320" y="311">Edge finish</text>
+    <text x="522" y="311">Logo position</text>
+  </g>
+</svg>

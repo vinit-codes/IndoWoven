@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="540" viewBox="0 0 440 540" role="img" aria-labelledby="cover-title">
+  <title id="cover-title">IndoWoven Quality Inspection cover</title>
+  <rect width="440" height="540" fill="#253d30"/>
+  <rect x="18" y="18" width="404" height="504" rx="2" fill="none" stroke="#f5ebd6" opacity=".55"/>
+  <g text-anchor="middle" fill="#f5ebd6">
+    <text x="220.0" y="65" font-family="Arial, sans-serif" font-weight="600" letter-spacing="4" font-size="18">INDOWOVEN</text>
+    <path d="M196.0 79h48" fill="none" stroke="#f5ebd6" opacity=".55"/>
+    <text x="220.0" y="419" font-family="Georgia, serif" font-size="35">Quality Inspection</text>
+    <text x="220.0" y="463" font-family="Arial, sans-serif" font-size="15" letter-spacing="2">BULK PRODUCTION CHECKS</text>
+  </g>
+  <g transform="translate(220.0 256) scale(1.35)" fill="none" stroke="#f5ebd6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="102" stroke-dasharray="2 6" opacity=".35"/>
+    <path d="M-93 40 16-55l45 45-109 95Z" fill="#47624e" />
+  <path d="M-79 38 16-45M-60 59 35-24m-119 76L34-51" />
+  <path d="m-60 37 8-7m5-5 8-7m5-5 8-7m5-5 8-7m5-5 8-7m5-5 8-7m5-5 8-7" opacity=".75" />
+  <circle r="35" cx="35" cy="-19" fill="#253d30" /><circle r="28" cx="35" cy="-19" fill="#47624e" />
+  <path d="m59 7 28 27q5 5 1 9t-9-1L50 15" fill="#ad996e" />
+  <path d="M21-23q6-10 15-10M22-11l22-19M25-4l20-17" opacity=".82" />
+  </g>
+</svg>
