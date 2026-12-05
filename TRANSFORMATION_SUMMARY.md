@@ -12,7 +12,7 @@ Successfully transformed IndoWoven from a general eco-friendly products company 
 
 ### 1. **Homepage (app/page.tsx)**
 
-- **Background Image**: Changed from generic background.webp to **cover.webp** for professional appearance
+- **Background Image**: Changed to the wallet collection image for professional appearance
 - **Hero Headline**: Updated to "Premium Leather Wallets for Global B2B Export — Direct from India's Trusted Manufacturer"
 - **Added Trust Signals**: Minimum order info (500 units), customization, and lead time displayed prominently
 - **Features Section**: Completely redesigned with 7 trust-building benefits:
@@ -156,7 +156,7 @@ Successfully transformed IndoWoven from a general eco-friendly products company 
 
 ### File Changes
 
-- ✅ `/app/page.tsx` - Homepage with cover.webp background
+- ✅ `/app/page.tsx` - Homepage with wallet collection imagery
 - ✅ `/app/products/page.tsx` - B2B product listing with 500 MOQ
 - ✅ `/app/products/[id]/page.tsx` - Leather wallet detail pages
 - ✅ `/app/about/page.tsx` - B2B company story

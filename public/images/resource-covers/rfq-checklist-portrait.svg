@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="540" viewBox="0 0 440 540" role="img" aria-labelledby="cover-title">
+  <title id="cover-title">IndoWoven Manufacturing RFQ cover</title>
+  <rect width="440" height="540" fill="#e7d5b5"/>
+  <rect x="18" y="18" width="404" height="504" rx="2" fill="none" stroke="#244536" opacity=".55"/>
+  <g text-anchor="middle" fill="#244536">
+    <text x="220.0" y="65" font-family="Arial, sans-serif" font-weight="600" letter-spacing="4" font-size="18">INDOWOVEN</text>
+    <path d="M196.0 79h48" fill="none" stroke="#244536" opacity=".55"/>
+    <text x="220.0" y="419" font-family="Georgia, serif" font-size="35">Manufacturing RFQ</text>
+    <text x="220.0" y="463" font-family="Arial, sans-serif" font-size="15" letter-spacing="2">REQUEST FOR QUOTATION</text>
+  </g>
+  <g transform="translate(220.0 256) scale(1.35)" fill="none" stroke="#244536" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="102" stroke-dasharray="2 6" opacity=".35"/>
+    <path d="M-43-66h-26q-9 0-9 10V72q0 9 9 9H55q9 0 9-9V-56q0-10-9-10H29" fill="#f7ecd7" />
+  <path d="M-42-73h15q3-13 19-13 17 0 20 13h16v20h-70z" fill="#b7bc9b"/>
+  <path d="M-53-26h93M-53-7h93M-53 12h93M-53 31h50M-53 50h50M6 22v38M25 22v38M44 22v38" opacity=".72"/>
+  <path d="M58 45l20-13 11 22-22 15Z" fill="#e7d5b5"/><path d="M68 50l5 3 7-9" />
+  </g>
+</svg>

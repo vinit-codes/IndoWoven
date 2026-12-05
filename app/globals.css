@@ -4,7 +4,7 @@
 
 :root {
   --foreground-rgb: 0, 0, 0;
-  --background-rgb: 246, 249, 246;
+  --background-rgb: 251, 248, 241;
 }
 
 body {
@@ -21,14 +21,97 @@ body {
 
 @layer components {
   .btn-primary {
-    @apply bg-eco-green-500 text-white px-6 py-3 rounded-md hover:bg-eco-green-600 transition-colors duration-300;
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-eco-green-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-eco-green-900;
   }
 
   .btn-secondary {
-    @apply bg-eco-brown-100 text-eco-brown-800 px-6 py-3 rounded-md hover:bg-eco-brown-200 transition-colors duration-300 border border-eco-brown-300;
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-eco-brown-300 bg-transparent px-5 py-2.5 text-sm font-semibold text-eco-green-900 transition-colors hover:bg-eco-brown-100;
+  }
+
+  .nav-target {
+    @apply min-h-11 whitespace-nowrap rounded-md px-2 py-2.5 text-sm font-semibold hover:bg-eco-brown-100 aria-expanded:bg-eco-brown-100;
+  }
+
+  .nav-mobile-link {
+    @apply flex min-h-12 items-center border-b border-eco-brown-200 py-2 font-semibold;
+  }
+
+  .section-rule {
+    @apply border-t border-eco-brown-200 py-10 md:py-16;
   }
 
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #437d43;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  body:has([data-print-document]) {
+    display: block;
+    background: #fff;
+    color: #111;
+  }
+
+  body:has([data-print-document]) > :is(header, footer, a),
+  body:has([data-print-document]) .print-exclude {
+    display: none !important;
+  }
+
+  body:has([data-print-document]) main,
+  body:has([data-print-document]) .container-custom {
+    width: auto;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  [data-print-document] {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 10pt;
+    overflow-wrap: anywhere;
+  }
+
+  [data-print-document] dl > div {
+    grid-template-columns: 36% 1fr;
+    column-gap: 8pt;
+    padding-block: 3.5pt;
+    line-height: 1.35;
+  }
+
+  [data-print-document] dd {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  [data-print-document] section {
+    margin-top: 12pt;
+  }
+
+  [data-print-document] :is(h2, h3, h4) {
+    break-after: avoid;
+  }
+  [data-print-document] :is(header, dl > div, li) {
+    break-inside: avoid;
   }
 }

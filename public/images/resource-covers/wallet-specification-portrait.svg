@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="540" viewBox="0 0 440 540" role="img" aria-labelledby="cover-title">
+  <title id="cover-title">IndoWoven Technical Specification cover</title>
+  <rect width="440" height="540" fill="#573a2e"/>
+  <rect x="18" y="18" width="404" height="504" rx="2" fill="none" stroke="#faead4" opacity=".55"/>
+  <g text-anchor="middle" fill="#faead4">
+    <text x="220.0" y="65" font-family="Arial, sans-serif" font-weight="600" letter-spacing="4" font-size="18">INDOWOVEN</text>
+    <path d="M196.0 79h48" fill="none" stroke="#faead4" opacity=".55"/>
+    <text x="220.0" y="419" font-family="Georgia, serif" font-size="31">Technical Specification</text>
+    <text x="220.0" y="463" font-family="Arial, sans-serif" font-size="15" letter-spacing="2">CONSTRUCTION &amp; DIMENSIONS</text>
+  </g>
+  <g transform="translate(220.0 256) scale(1.35)" fill="none" stroke="#faead4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="102" stroke-dasharray="2 6" opacity=".35"/>
+    <path d="M-81-43q41-8 81 2 40-10 81-2v94Q41 43 0 53q-40-10-81-2Z" fill="#774b36" />
+  <path d="M0-41v94m-71-71q21-4 60 1m22 0q39-5 60-1m-142 16q21-4 60 1m22 0q39-5 60-1m-142 16q21-4 60 1m22 0q39-5 60-1" />
+  <path d="M-81-72H81m-162-6v13m162-13v13m-162-7 7-4m-7 4 7 4m155-4-7-4m7 4-7 4m-169 98v-66m-6 0h12m-12 66h12" opacity=".8" />
+  <path d="M-30 68h60" /><circle cx="-40" cy="68" r="3" fill="#c28e69" /><circle cx="40" cy="68" r="3" fill="#c28e69" />
+  </g>
+</svg>

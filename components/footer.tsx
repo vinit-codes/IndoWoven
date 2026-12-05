@@ -1,3 +1,6 @@
+import { publishedInsights } from "../lib/insights";
+import { contact } from "../lib/site";
+import { briefPath } from "../lib/manufacturing-brief";
 import Link from "next/link";
 
 export default function Footer() {
@@ -9,9 +12,9 @@ export default function Footer() {
             INDOWOVEN
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-eco-green-100">
-            Private-label leather wallet supply partner from India. Flexible
-            MOQ, custom development, managed quality checks and export
-            coordination.
+            Private-label leather wallet supply partner from India. Discuss
+            model selection, custom development and your bulk order
+            requirements.
           </p>
         </div>
         <div>
@@ -20,6 +23,17 @@ export default function Footer() {
             <Link href="/products" className="block hover:text-white">
               Wallet collection
             </Link>
+            <Link href="/resources" className="block hover:text-white">
+              Buyer resources
+            </Link>
+            <Link href={briefPath} className="block hover:text-white">
+              Manufacturing brief builder
+            </Link>
+            {publishedInsights.length > 0 && (
+              <Link href="/insights" className="block hover:text-white">
+                Insights
+              </Link>
+            )}
             <Link href="/about" className="block hover:text-white">
               About IndoWoven
             </Link>
@@ -31,10 +45,31 @@ export default function Footer() {
         <div>
           <h2 className="font-semibold">Private label</h2>
           <ul className="mt-4 space-y-3 text-sm text-eco-green-100">
-            <li>Logo and branding</li>
-            <li>Leather and stitching</li>
-            <li>Internal configurations</li>
-            <li>Custom packaging</li>
+            <li>
+              <Link className="hover:text-white" href="/manufacturing">
+                Production planning
+              </Link>
+            </li>
+            <li>
+              <Link className="hover:text-white" href="/customization">
+                Logo and branding
+              </Link>
+            </li>
+            <li>
+              <Link className="hover:text-white" href="/materials">
+                Leather and stitching
+              </Link>
+            </li>
+            <li>
+              <Link className="hover:text-white" href="/sampling">
+                Wallet samples
+              </Link>
+            </li>
+            <li>
+              <Link className="hover:text-white" href="/packaging">
+                Packaging
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
@@ -42,12 +77,12 @@ export default function Footer() {
           <div className="mt-4 space-y-3 text-sm text-eco-green-100">
             <a
               className="block hover:text-white"
-              href="mailto:exports@indowoven.com"
+              href={`mailto:${contact.email}`}
             >
-              exports@indowoven.com
+              {contact.email}
             </a>
-            <a className="block hover:text-white" href="tel:+918102294842">
-              +91 8102294842
+            <a className="block hover:text-white" href={`tel:${contact.phone}`}>
+              {contact.phoneLabel}
             </a>
             <span className="block">Kolkata, West Bengal, India</span>
           </div>

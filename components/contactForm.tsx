@@ -1,210 +1,362 @@
 "use client";
 
-import { useState, useRef } from "react";
-import emailjs from "@emailjs/browser";
+import { useRef, useState } from "react";
+import { wallets } from "../lib/wallets";
+import { track } from "../lib/analytics";
+import Link from "next/link";
+import { Check } from "lucide-react";
+import { useBuyerState } from "./buyer-state";
+import { briefPath } from "../lib/manufacturing-brief";
+import { contact } from "../lib/site";
+import {
+  whatsappEnquiryMessage,
+  whatsappPrefillUrl,
+} from "../lib/whatsapp-enquiry";
 
-interface FormData {
-  from_name: string;
-  from_email: string;
-  phone: string;
-  message: string;
-  company: string;
-}
+const fieldClass =
+  "mt-1 block w-full rounded-md border border-gray-400 px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-eco-green-700";
 
-// EmailJS may return service-specific details that are not part of Error.
-interface EmailJSError {
-  text?: string;
-  status?: number;
-}
+const optionalDetails = [
+  ["website", "Company website", "url", "url"],
+  ["delivery", "Target delivery date", "date", "off"],
+  ["material", "Material preference", "text", "off"],
+  ["colour", "Colour preference", "text", "off"],
+  ["branding", "Branding requirements", "text", "off"],
+  ["packaging", "Packaging requirements", "text", "off"],
+] as const;
 
-export default function ContactForm() {
-  const formRef = useRef<HTMLFormElement>(null);
-  const [formData, setFormData] = useState<FormData>({
-    from_name: "",
-    from_email: "",
-    phone: "",
-    message: "",
-    company: "",
-  });
+const buyerTypes = [
+  "Brand",
+  "Importer",
+  "Distributor",
+  "Retailer",
+  "Corporate buyer",
+  "Other",
+];
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<{
-    type: "success" | "error" | null;
-    message: string;
-  }>({ type: null, message: "" });
+export default function ContactForm({
+  model,
+  sample,
+  fromBrief = false,
+}: {
+  model: string;
+  sample: boolean;
+  fromBrief?: boolean;
+}) {
+  const buyer = useBuyerState();
+  const quote = fromBrief ? buyer.quote : null;
+  const started = useRef(false);
+  const [longMessage, setLongMessage] = useState("");
+  const [status, setStatus] = useState<"" | "prefilled" | "conversation" | "blocked">("");
+  const [copyStatus, setCopyStatus] = useState<"" | "copied" | "manual">("");
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!formRef.current) return;
-
-    setIsSubmitting(true);
-    setSubmitStatus({ type: null, message: "" });
-
-    try {
-      console.log("Attempting to send email...");
-
-      // Send the native form so field names stay aligned with the EmailJS template.
-      const result = await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        formRef.current,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
-      );
-
-      console.log("Email sent successfully:", result.text);
-
-      setSubmitStatus({
-        type: "success",
-        message: "Thank you for your message! We'll get back to you soon.",
-      });
-
-      // Reset the controlled fields only after EmailJS confirms delivery.
-      setFormData({
-        from_name: "",
-        from_email: "",
-        phone: "",
-        message: "",
-        company: "",
-      });
-    } catch (error) {
-      console.error("Error sending email:", error);
-
-      const emailJSError = error as EmailJSError;
-
-      setSubmitStatus({
-        type: "error",
-        message: `Sorry, there was an error sending your message: ${
-          emailJSError.text || "Unknown error"
-        }. Please try again or contact us directly.`,
-      });
-    } finally {
-      setIsSubmitting(false);
+  function openWhatsApp(url: string, prefilled: boolean) {
+    // Keep the form in its original tab and avoid placing the buyer's URL in a trackable link.
+    const tab = window.open("about:blank", "_blank");
+    if (!tab) {
+      setStatus("blocked");
+      return;
     }
-  };
+    tab.opener = null;
+    tab.location.replace(url);
+    setStatus(prefilled ? "prefilled" : "conversation");
+    track("whatsapp_enquiry_opened", {
+      enquiry_source: quote ? "brief" : "contact",
+    });
+  }
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!buyer.ready || (fromBrief && !quote) || !form.reportValidity()) return;
+    const fields = new FormData(form);
+    const message = whatsappEnquiryMessage(fields, quote?.text);
+    const url = whatsappPrefillUrl(message);
+
+    setStatus("");
+    setCopyStatus("");
+    setLongMessage(url ? "" : message);
+    if (url) openWhatsApp(url, true);
+  }
+
+  async function copyEnquiry() {
+    try {
+      await navigator.clipboard.writeText(longMessage);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("manual");
+    }
+  }
+
+  if (fromBrief && !quote) {
+    if (!buyer.ready)
+      return (
+        <p role="status" className="text-gray-700">
+          Preparing your brief handoff.
+        </p>
+      );
+    return (
+      <div>
+        <p className="text-gray-800">
+          No manufacturing brief is attached in this tab. Open the builder to
+          review and reattach your requirements.
+        </p>
+        <Link className="btn-primary mt-4 inline-block" href={briefPath}>
+          Open brief builder
+        </Link>
+        <Link className="ml-4 inline-block py-3 underline" href="/contact">
+          Send a regular enquiry
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-      <div>
-        <label
-          htmlFor="from_name"
-          className="block text-sm font-medium text-eco-green-800"
-        >
-          Name <span className="text-red-500">*</span>
-        </label>
-        <input
-          type="text"
-          id="from_name"
-          name="from_name"
-          required
-          value={formData.from_name}
-          onChange={handleChange}
-          className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-eco-green-500 focus:border-eco-green-500"
-        />
+    <form
+      method="post"
+      onSubmit={handleSubmit}
+      onChange={() => {
+        setStatus("");
+        setLongMessage("");
+        setCopyStatus("");
+        if (started.current) return;
+        started.current = true;
+        track("start_quote_form");
+      }}
+      className="space-y-6"
+      aria-label="Sourcing enquiry"
+    >
+      {quote && (
+        <details className="rounded-md border border-eco-green-200 bg-eco-green-50 p-4">
+          <summary className="cursor-pointer font-semibold text-eco-green-800">
+            <Check size={17} className="mr-1 inline-block" aria-hidden="true" />{" "}
+            Manufacturing brief attached. Review what will be sent.
+          </summary>
+          <pre className="mt-4 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm text-gray-800">
+            {quote.text}
+          </pre>
+          <Link href={briefPath} className="mt-3 inline-block underline">
+            Edit the brief in the builder
+          </Link>
+        </details>
+      )}
+      {quote?.destination && (
+        <p className="text-sm text-eco-green-900">
+          Delivery country in your brief: <strong>{quote.destination}</strong>
+        </p>
+      )}
+      <p className="text-sm text-gray-700">
+        {quote
+          ? "Add the contact details we need to reply. Your brief supplies the rest."
+          : "Name, company, email and destination are required."}
+      </p>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {(
+          [
+            ["from_name", "Name", "text", "name", true, 120],
+            ["company", "Company name", "text", "organization", true, 150],
+            ["from_email", "Business email", "email", "email", true, 254],
+            ["phone", "Phone or WhatsApp (optional)", "tel", "tel", false, 40],
+            [
+              "destination",
+              "Delivery country",
+              "text",
+              "shipping country-name",
+              true,
+              90,
+            ],
+          ] as const
+        )
+          .filter(
+            ([name]) =>
+              !quote ||
+              (name !== "phone" && (name !== "destination" || !quote.destination)),
+          )
+          .map(([name, label, type, autocomplete, required, maxLength]) => (
+            <label
+              key={name}
+              className="block text-sm font-medium text-eco-green-800"
+            >
+              {quote && name === "company"
+                ? "Company or brand (optional)"
+                : label}
+              <input
+                name={name}
+                type={type}
+                autoComplete={autocomplete}
+                required={required && !(quote && name === "company")}
+                maxLength={maxLength}
+                pattern={type === "text" && required && !(quote && name === "company") ? ".*\\S.*" : undefined}
+                className={fieldClass}
+              />
+            </label>
+          ))}
+        {quote ? (
+          <input name="request_type" type="hidden" value={sample ? "sample" : "quote"} />
+        ) : (
+          <>
+            <label className="block text-sm font-medium text-eco-green-800">
+              Buyer type (optional)
+              <select name="buyer_type" className={fieldClass}>
+                <option value="">Select buyer type</option>
+                {buyerTypes.map((buyer) => (
+                  <option key={buyer}>{buyer}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-sm font-medium text-eco-green-800">
+              Wallet model
+              <select
+                name="wallet_model"
+                defaultValue={model}
+                className={fieldClass}
+              >
+                <option value="">Still deciding</option>
+                {wallets.map((wallet) => (
+                  <option value={wallet.id} key={wallet.id}>
+                    {wallet.code} · {wallet.title}
+                  </option>
+                ))}
+                <option value="Custom reference">
+                  My own design or reference
+                </option>
+              </select>
+            </label>
+            <label className="block text-sm font-medium text-eco-green-800">
+              Estimated order quantity (optional)
+              <input
+                name="quantity"
+                type="number"
+                min={1}
+                max={10000000}
+                step={1}
+                className={fieldClass}
+              />
+            </label>
+            <label className="block text-sm font-medium text-eco-green-800">
+              Enquiry type
+              <select
+                name="request_type"
+                defaultValue={sample ? "sample" : "quote"}
+                className={fieldClass}
+              >
+                <option value="quote">Bulk quotation</option>
+                <option value="sample">Sample request</option>
+              </select>
+            </label>
+          </>
+        )}
       </div>
 
+      {!quote && (
+        <>
+          <details className="rounded-lg bg-eco-green-50 p-4">
+            <summary className="cursor-pointer font-semibold text-eco-green-800">
+              Add material, branding and packing details
+            </summary>
+            <div className="mt-4 grid gap-5 sm:grid-cols-2">
+              {optionalDetails.map(([name, label, type, autocomplete]) => (
+                <label
+                  className="block text-sm font-medium text-eco-green-800"
+                  key={name}
+                >
+                  {label}
+                  <input
+                    type={type}
+                    name={name}
+                    autoComplete={autocomplete}
+                    maxLength={250}
+                    className={fieldClass}
+                  />
+                </label>
+              ))}
+            </div>
+          </details>
+          <label className="block text-sm font-medium text-eco-green-800">
+            Additional requirements (optional)
+            <textarea
+              rows={5}
+              name="requirements"
+              maxLength={2500}
+              className={fieldClass}
+              placeholder="For example, colour quantities, target deadline or what you want to check in a sample."
+            />
+          </label>
+        </>
+      )}
       <div>
-        <label
-          htmlFor="from_email"
-          className="block text-sm font-medium text-eco-green-800"
+        <p id="whatsapp-instructions" className="mb-3 text-sm text-gray-700">
+          Your enquiry will open in WhatsApp with all your requirements
+          prefilled. Review and send it to our team.
+        </p>
+        <button
+          type="submit"
+          disabled={!buyer.ready}
+          aria-describedby="whatsapp-instructions"
+          className="btn-primary gap-2 disabled:opacity-60"
         >
-          Email <span className="text-red-500">*</span>
-        </label>
-        <input
-          type="email"
-          id="from_email"
-          name="from_email"
-          required
-          value={formData.from_email}
-          onChange={handleChange}
-          className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-eco-green-500 focus:border-eco-green-500"
-        />
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="shrink-0"
+            aria-hidden="true"
+          >
+            <path d="M12 3a9 9 0 0 0-7.9 13.3L3 21l4.8-1.2A9 9 0 1 0 12 3Z" />
+            <path d="M9 7.8c-.7-.3-1.4.5-1.4 1.3-.2 2.7 2.8 5.9 5.7 6.8 1 .3 2.4 0 2.8-.9.1-.3.2-.7-.2-.9l-1.8-.9c-.4-.2-.6.3-1 .7-.4.5-2.9-1.2-3.2-2.4-.1-.3.9-.8.6-1.4L9.7 8c-.1-.2-.4-.2-.7-.2Z" fill="currentColor" stroke="none" />
+          </svg>
+          Send Enquiry via WhatsApp
+        </button>
       </div>
 
-      <div>
-        <label
-          htmlFor="phone"
-          className="block text-sm font-medium text-eco-green-800"
-        >
-          Phone <span className="text-red-500">*</span>
-        </label>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          required
-          value={formData.phone}
-          onChange={handleChange}
-          className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-eco-green-500 focus:border-eco-green-500"
-        />
-      </div>
-
-      <div>
-        <label
-          htmlFor="company"
-          className="block text-sm font-medium text-eco-green-800"
-        >
-          Company Name
-        </label>
-        <input
-          type="text"
-          id="company"
-          name="company"
-          value={formData.company}
-          onChange={handleChange}
-          className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-eco-green-500 focus:border-eco-green-500"
-        />
-      </div>
-
-      <div>
-        <label
-          htmlFor="message"
-          className="block text-sm font-medium text-eco-green-800"
-        >
-          Message <span className="text-red-500">*</span>
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={4}
-          value={formData.message}
-          onChange={handleChange}
-          className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-eco-green-500 focus:border-eco-green-500"
-        />
-      </div>
-
-      {submitStatus.type && (
-        <div
-          className={`p-4 rounded-md ${
-            submitStatus.type === "success"
-              ? "bg-green-50 text-green-800"
-              : "bg-red-50 text-red-800"
-          }`}
-        >
-          {submitStatus.message}
+      {longMessage && (
+        <div className="rounded-md border border-eco-green-200 bg-eco-green-50 p-4">
+          <p className="mb-3 text-sm text-eco-green-900">
+            Your enquiry is too long to prefill reliably. Copy the full text,
+            then open WhatsApp and paste it into the conversation.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn-primary" onClick={copyEnquiry}>
+              {quote ? "Copy full brief and enquiry" : "Copy full enquiry"}
+            </button>
+            <button type="button" className="btn-secondary" onClick={() => openWhatsApp(contact.whatsapp, false)}>
+              Open WhatsApp
+            </button>
+          </div>
+          <p role="status" className="mt-2 text-sm text-eco-green-900">
+            {copyStatus === "copied" && "Full enquiry copied. Paste it into WhatsApp."}
+            {copyStatus === "manual" && "Select and copy the full text below."}
+          </p>
+          <details className="mt-2" open={copyStatus === "manual" || undefined}>
+            <summary className="cursor-pointer text-sm underline">View full text</summary>
+            <textarea
+              aria-label="Full WhatsApp enquiry"
+              className={fieldClass}
+              rows={8}
+              readOnly
+              value={longMessage}
+              onFocus={(event) => event.currentTarget.select()}
+            />
+          </details>
         </div>
       )}
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className={`w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-eco-green-600 hover:bg-eco-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-eco-green-500 ${
-          isSubmitting ? "opacity-75 cursor-not-allowed" : ""
-        }`}
-      >
-        {isSubmitting ? "Sending..." : "Send Message"}
-      </button>
+      <p role="status" className="text-sm text-eco-green-800">
+        {status === "prefilled" &&
+          "Your enquiry is ready in WhatsApp. Press Send to share it with our team."}
+        {status === "conversation" &&
+          "WhatsApp opened. Paste the complete enquiry, then press Send."}
+      </p>
+      {status === "blocked" && (
+        <p role="alert" className="text-sm text-red-800">
+          Your browser blocked the WhatsApp tab. Allow pop-ups for IndoWoven and try again.
+          Your enquiry is still here.
+        </p>
+      )}
     </form>
   );
 }

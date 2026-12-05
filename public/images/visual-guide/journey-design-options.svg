@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img">
+  <title>Two wallet designs with different silhouettes and pockets</title>
+  <path fill="#eee5d7" d="M0 0h640v400H0z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="54" y="116" width="240" height="170" rx="12" fill="#b78057" stroke="#654830" stroke-width="4"/>
+    <rect x="65" y="127" width="218" height="148" rx="8" fill="none" stroke="#f3d4af" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M174 127v148m-94-99h79m-79 32h79m30-32h79m-79 32h79" fill="none" stroke="#63462f" stroke-width="4"/>
+    <rect x="346" y="87" width="240" height="226" rx="12" fill="#75866b" stroke="#354c3c" stroke-width="4"/>
+    <rect x="357" y="98" width="218" height="204" rx="8" fill="none" stroke="#d8ddc4" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M466 100v200m-94-147h78m-78 35h78m-78 35h78" fill="none" stroke="#3b5341" stroke-width="4"/>
+    <rect x="482" y="153" width="74" height="96" rx="7" fill="#b6bba0" stroke="#3b5341" stroke-width="4"/>
+    <path d="M499 232h39" stroke="#63806a" stroke-width="3"/>
+  </g>
+</svg>

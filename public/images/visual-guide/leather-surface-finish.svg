@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+<title>Illustration of surface finish swatches</title>
+<defs>
+<pattern id="grain" width="28" height="24" patternUnits="userSpaceOnUse">
+  <path d="M1 7q5-4 9 0m5 4q4-3 8 0M4 18q3-3 6 0m7 2 5-2" fill="none" stroke="#faf0da" stroke-opacity=".23" stroke-width="1.2"/>
+  <circle cx="22" cy="3" r="1" fill="#392819" opacity=".25"/>
+</pattern>
+</defs>
+<path d="M0 0h640v400H0z" fill="#eee5d7"/>
+<g font-family="Arial,sans-serif" fill="#283529"><rect x="52" y="110" width="240" height="154" rx="12" fill="#ae7954" stroke="#64422e" stroke-width="1.5"/><rect x="52" y="110" width="240" height="154" rx="12" fill="url(#grain)"/><rect x="347" y="110" width="240" height="154" rx="12" fill="#9d6745" stroke="#64422e" stroke-width="1.5"/><rect x="347" y="110" width="240" height="154" rx="12" fill="url(#grain)"/><path d="M361 126l175 3-58 97-108 15z" fill="#f7d9b8" opacity=".3"/><text x="172" y="307" font-size="21" text-anchor="middle" fill="#283529" font-weight="600">Low sheen</text><text x="467" y="307" font-size="21" text-anchor="middle" fill="#283529" font-weight="600">Higher sheen</text></g></svg>

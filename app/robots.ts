@@ -1,12 +1,9 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { absoluteUrl, siteIndexable } from "../lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: [], // ✅ Adjust if you have real admin/private routes
-    },
-    sitemap: "https://www.indowoven.in/sitemap.xml",
+    rules: { userAgent: "*", allow: "/" },
+    ...(siteIndexable ? { sitemap: absoluteUrl("/sitemap.xml") } : {}),
   };
 }

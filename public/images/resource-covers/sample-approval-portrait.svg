@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="540" viewBox="0 0 440 540" role="img" aria-labelledby="cover-title">
+  <title id="cover-title">IndoWoven Sample Approval cover</title>
+  <rect width="440" height="540" fill="#c4ceb4"/>
+  <rect x="18" y="18" width="404" height="504" rx="2" fill="none" stroke="#283c30" opacity=".55"/>
+  <g text-anchor="middle" fill="#283c30">
+    <text x="220.0" y="65" font-family="Arial, sans-serif" font-weight="600" letter-spacing="4" font-size="18">INDOWOVEN</text>
+    <path d="M196.0 79h48" fill="none" stroke="#283c30" opacity=".55"/>
+    <text x="220.0" y="419" font-family="Georgia, serif" font-size="35">Sample Approval</text>
+    <text x="220.0" y="463" font-family="Arial, sans-serif" font-size="15" letter-spacing="2">PHYSICAL SAMPLE REVIEW</text>
+  </g>
+  <g transform="translate(220.0 256) scale(1.35)" fill="none" stroke="#283c30" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="102" stroke-dasharray="2 6" opacity=".35"/>
+    <path d="M-82-51h151l14 14v107H-82z" fill="#a8b99b" />
+  <path d="M-89-64h66l12 12H-89z" fill="#dce6c8" />
+  <path d="M-65-24q30-7 59 2 30-9 59-2v62q-29-6-59 2-29-8-59-2z" fill="#c4ceb4" />
+  <path d="M-6-22v62m-50-44q13-4 42 1m16 0q29-5 42-1m-100 12q13-4 42 1m16 0q29-5 42-1" />
+  <circle cx="62" cy="46" r="25" fill="#dce6c8" /><path d="m50 46 8 8 15-16" />
+  </g>
+</svg>

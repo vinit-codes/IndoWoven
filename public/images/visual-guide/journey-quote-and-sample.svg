@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img">
+  <title>Quotation sheet beside a physical wallet sample illustration</title>
+  <path fill="#eee5d7" d="M0 0h640v400H0z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M79 71h192l34 34v224H79z" fill="#faf3e4" stroke="#75553a" stroke-width="4"/>
+    <path d="M271 71v34h34m-204 28h99m-99 33h156m-156 26h133m-133 65h109m-109 26h78" fill="none" stroke="#8b674a" stroke-width="4"/>
+    <path d="M101 224h114" stroke="#8b674a" stroke-width="4"/>
+    <rect x="248" y="135" width="311" height="170" rx="12" fill="#b78057" stroke="#654830" stroke-width="4"/>
+    <rect x="260" y="147" width="287" height="146" rx="8" fill="none" stroke="#f3d4af" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M403 146v148m-128-99h108m-108 35h108m40-35h108m-108 35h108" fill="none" stroke="#63462f" stroke-width="4"/>
+    <circle cx="529" cy="287" r="37" fill="#d6dac3" stroke="#53674e" stroke-width="4"/>
+    <path d="m512 288 11 11 22-24" fill="none" stroke="#435940" stroke-width="5"/>
+  </g>
+</svg>
