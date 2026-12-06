@@ -17,7 +17,7 @@ export type Wallet = {
   category: string;
   construction: string;
   positioning: string;
-  imageProvenance: "ai-design-reference" | "physical-sample";
+  imageProvenance: "design-rendering" | "physical-sample";
   verified?: {
     openSize?: string;
     coinPocket?: string;
@@ -32,7 +32,7 @@ export type Wallet = {
 export type WalletImage = { src: string; alt: string };
 
 export const walletIllustrationNotice =
-  "AI-generated design references. Request a physical sample to confirm the finish and construction.";
+  "Design renderings. Request a physical sample to confirm the finish and construction.";
 
 const image = (folder: string, file: string, alt: string): WalletImage => ({
   src: `/images/wallets/${folder}/${file}.webp`,
@@ -63,7 +63,7 @@ export const wallets: Wallet[] = [
     construction: "Slim bifold with two card slots per side",
     positioning:
       "Compact everyday carry. Review the fold with the expected card load.",
-    imageProvenance: "ai-design-reference",
+    imageProvenance: "design-rendering",
     images: [
       image(
         "slim-bifold",
@@ -105,7 +105,7 @@ export const wallets: Wallet[] = [
     construction: "Bifold with curved card-slot openings",
     positioning:
       "An interior-led style for a range that highlights card access and details.",
-    imageProvenance: "ai-design-reference",
+    imageProvenance: "design-rendering",
     images: [
       image(
         "curved-slot-bifold",
@@ -141,7 +141,7 @@ export const wallets: Wallet[] = [
     category: "Bifold Wallet",
     construction: "Classic horizontal-slot bifold",
     positioning: "A core everyday style for a tightly edited first collection.",
-    imageProvenance: "ai-design-reference",
+    imageProvenance: "design-rendering",
     images: [
       image(
         "classic-bifold",
@@ -194,7 +194,7 @@ export const wallets: Wallet[] = [
       "Organizer bifold with slip pockets and an ID window in the design",
     positioning:
       "An option for ranges that need a dedicated visible ID position.",
-    imageProvenance: "ai-design-reference",
+    imageProvenance: "design-rendering",
     images: [
       image(
         "structured-bifold",
@@ -247,7 +247,7 @@ export const wallets: Wallet[] = [
       "Tall bifold with a spine gusset and center bill divider in the design",
     positioning:
       "A taller option for buyers comparing capacity and note separation.",
-    imageProvenance: "ai-design-reference",
+    imageProvenance: "design-rendering",
     images: [
       image(
         "gusset-bifold",

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const oldSocialImage =
-  "/images/wallets/group/ChatGPT%20Image%20Sep%208%2C%202026%2C%2012_36_29%20PM.png";
+  "/images/wallets/group/:legacyPrefix([A-Za-z]+)%20Image%20Sep%208%2C%202026%2C%2012_36_29%20PM.png";
 
 const nextConfig: NextConfig = {
   // Keep route manifest generation in one process. Worker builds intermittently emitted a partial manifest.

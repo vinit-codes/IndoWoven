@@ -19,7 +19,7 @@ export const commercialArt: Record<
 > = {
   "private-label-leather-wallets": {
     image: walletInteriors.d1,
-    caption: "D1 interior · AI-generated design reference",
+    caption: "D1 interior · Design rendering",
   },
   "custom-leather-wallet-manufacturer": {
     image: visualGuide.thickness,
@@ -27,7 +27,7 @@ export const commercialArt: Record<
   },
   "wholesale-leather-wallets": {
     image: collectionImage,
-    caption: "Bifold collection · AI-generated design reference",
+    caption: "Bifold collection · Design rendering",
   },
   manufacturing: {
     image: visualGuide.supplier,
@@ -316,7 +316,7 @@ export default function CommercialVisuals({ slug }: { slug: string }) {
           />
         </div>
         <p className="mt-3 text-xs text-eco-brown-800">
-          AI-generated design references.
+          Design renderings.
         </p>
       </section>
     );

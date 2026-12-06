@@ -35,7 +35,7 @@ export default function ProductsPage() {
         <div className="hidden sm:block">
           <Plate
             image={collectionImage}
-            caption="AI-generated collection design reference"
+            caption="Collection design rendering"
           />
         </div>
       </header>

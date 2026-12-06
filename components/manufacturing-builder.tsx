@@ -342,7 +342,7 @@ export default function ManufacturingBuilder() {
                 })}
               </div>
               <p className="mt-2 text-xs text-eco-brown-800">
-                AI-generated design references.{" "}
+                Design renderings.{" "}
                 <Link
                   className="font-semibold underline"
                   href="/products/compare"

@@ -291,7 +291,7 @@ export default function ModelComparison() {
         </div>
       </details>
       <p className="mt-3 text-xs text-eco-brown-800">
-        Wallet images are AI-generated design references.
+        Wallet images are design renderings.
       </p>
     </>
   );

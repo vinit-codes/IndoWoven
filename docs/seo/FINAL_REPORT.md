@@ -10,7 +10,7 @@ All public imagery, including browser and manifest icons, fell from **58,529,090
 
 The [image audit](IMAGE_ASSET_AUDIT.md) records the format, dimensions, usage, migration and exact byte count of every source asset. Seventeen distinct product views remain across the five galleries. Fifteen product files land inside 100–300 KB. The two higher-detail interiors are about 316 KB and 331 KB. The 1,448 × 1,086 homepage hero is about 342 KB on disk. Founder portraits range from 5 KB to 31 KB. The hidden 7.3 MB WebP, unreferenced assets and exact duplicates were removed from the working tree. The existing Git pack measures about 51 MiB.
 
-The catalogue, gallery and homepage wallet renders are identified as AI-generated design references. The About collection image is identified as a design reference with provenance still to check. The reusable encoder applies orientation, aspect-ratio-preserving bounds and colour-managed WebP compression. Image layouts reserve space, choose responsive sizes and lazy-load secondary imagery. Permanent redirects cover the previous logo, About hero and shared social-image URL.
+The catalogue, gallery and homepage wallet renders are identified as design renderings. The About collection image is identified as a design reference with provenance still to check. The reusable encoder applies orientation, aspect-ratio-preserving bounds and colour-managed WebP compression. Image layouts reserve space, choose responsive sizes and lazy-load secondary imagery. Permanent redirects cover the previous logo, About hero and shared social-image URL.
 
 ## Site and conversion
 
